@@ -1,5 +1,7 @@
 import {ArrowRight} from 'lucide-react';
+import {motion} from 'motion/react';
 import type {PageId, SiteCopy} from '../data/translations';
+import {EASE_SETTLE, HoverCard, Reveal} from './MotionPrimitives';
 
 interface HomePageProps {
   copy: SiteCopy;
@@ -13,10 +15,13 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
     <div>
       {/* Hero Banner */}
       <section className="relative min-h-[540px] lg:min-h-[600px] flex items-center justify-center overflow-hidden bg-[#1E3A2F]">
-        <img
+        <motion.img
           src={THARHA_PHOTO_URL}
           alt={copy.siteFull}
           referrerPolicy="no-referrer"
+          initial={{scale: 1.05, opacity: 0.85}}
+          animate={{scale: 1, opacity: 1}}
+          transition={{duration: 1.1, ease: EASE_SETTLE}}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
@@ -24,42 +29,64 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
           className="absolute inset-0 bg-gradient-to-t from-[#11231B]/92 via-[#1E3A2F]/75 to-[#1E3A2F]/55"
         />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center text-white">
-          <p className="text-xs sm:text-sm tracking-widest uppercase text-[#A3D9A5] font-medium mb-4">
+          <motion.p
+            initial={{opacity: 0, y: 12}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 0.45, delay: 0.05, ease: EASE_SETTLE}}
+            className="text-xs sm:text-sm tracking-widest uppercase text-[#A3D9A5] font-medium mb-4"
+          >
             {copy.locationRibbon}
-          </p>
-          <h1
+          </motion.p>
+          <motion.h1
+            initial={{opacity: 0, y: 16}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 0.5, delay: 0.12, ease: EASE_SETTLE}}
             style={{textWrap: 'balance'}}
             className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-white"
           >
             {copy.heroTitle}
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-[#E6EFEA] max-w-2xl mx-auto leading-relaxed">
+          </motion.h1>
+          <motion.p
+            initial={{opacity: 0, y: 16}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 0.5, delay: 0.22, ease: EASE_SETTLE}}
+            className="mt-5 text-base sm:text-lg text-[#E6EFEA] max-w-2xl mx-auto leading-relaxed"
+          >
             {copy.heroSubtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button
+          </motion.p>
+          <motion.div
+            initial={{opacity: 0, y: 14}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 0.45, delay: 0.32, ease: EASE_SETTLE}}
+            className="mt-8 flex flex-wrap items-center justify-center gap-4"
+          >
+            <motion.button
               type="button"
+              whileHover={{y: -1}}
+              whileTap={{scale: 0.97}}
               onClick={() => onNavigate('history')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded bg-[#2E7D32] text-white text-sm font-semibold hover:bg-[#256428] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3D9A5]"
             >
               <span>{copy.exploreBtn}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileHover={{y: -1}}
+              whileTap={{scale: 0.97}}
               onClick={() => onNavigate('programs')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3D9A5]"
             >
               <span>{copy.heroSecondaryBtn}</span>
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         </div>
       </section>
 
       {/* 1. Programs & Updates Summary */}
       <section className="py-16 sm:py-20 bg-[#FBF9F5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto text-center">
+          <Reveal className="max-w-2xl mx-auto text-center">
             <h2
               style={{textWrap: 'balance'}}
               className="font-display text-3xl sm:text-4xl font-semibold text-[#1E3A2F]"
@@ -67,10 +94,13 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               {copy.programsTitle}
             </h2>
             <p className="mt-3 text-[#4B5563] leading-relaxed">{copy.programsSummary}</p>
-          </div>
+          </Reveal>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article className="bg-white border border-[#E7E2D8] rounded-lg p-7 transition-transform duration-200 hover:-translate-y-0.5">
+            <HoverCard
+              delay={0.05}
+              className="bg-white border border-[#E7E2D8] rounded-lg p-7"
+            >
               <p className="text-xs font-medium tracking-wide text-[#2E7D32]">
                 {copy.progCard1Kicker}
               </p>
@@ -80,9 +110,12 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
                 {copy.progCard1Text}
               </p>
-            </article>
+            </HoverCard>
 
-            <article className="bg-white border border-[#E7E2D8] rounded-lg p-7 transition-transform duration-200 hover:-translate-y-0.5">
+            <HoverCard
+              delay={0.12}
+              className="bg-white border border-[#E7E2D8] rounded-lg p-7"
+            >
               <p className="text-xs font-medium tracking-wide text-[#2E7D32]">
                 {copy.progCard2Kicker}
               </p>
@@ -92,19 +125,20 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
                 {copy.progCard2Text}
               </p>
-            </article>
+            </HoverCard>
           </div>
 
-          <div className="mt-8 text-center">
-            <button
+          <Reveal delay={0.15} className="mt-8 text-center">
+            <motion.button
               type="button"
+              whileTap={{scale: 0.97}}
               onClick={() => onNavigate('programs')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-[#2E7D32] text-[#1E3A2F] text-sm font-semibold hover:bg-[#2E7D32] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{copy.viewProgramsBtn}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
+            </motion.button>
+          </Reveal>
         </div>
       </section>
 
@@ -112,7 +146,7 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
       <section className="py-16 sm:py-20 bg-[#F3EFE6] border-y border-[#E7E2D8]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center">
+            <Reveal className="lg:col-span-6 flex flex-col justify-center">
               <h2
                 style={{textWrap: 'balance'}}
                 className="font-display text-3xl sm:text-4xl font-semibold text-[#1E3A2F]"
@@ -126,30 +160,35 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
                 {copy.historyText1}
               </p>
               <div className="mt-7">
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{scale: 0.97}}
                   onClick={() => onNavigate('history')}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-[#2E7D32] text-[#1E3A2F] text-sm font-semibold hover:bg-[#2E7D32] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{copy.readHistoryBtn}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </motion.button>
               </div>
-            </div>
+            </Reveal>
 
-            <figure className="lg:col-span-6 flex flex-col">
-              <div className="flex-1 overflow-hidden rounded-lg border border-[#DCD5C7] bg-[#E7E2D8]">
-                <img
-                  src={THARHA_PHOTO_URL}
-                  alt={copy.photoCaption}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-64 sm:h-80 lg:h-full object-cover"
-                />
-              </div>
-              <figcaption className="mt-2.5 text-xs text-[#57534E] italic">
-                {copy.photoCaption}
-              </figcaption>
-            </figure>
+            <Reveal delay={0.1} className="lg:col-span-6 flex flex-col">
+              <figure className="flex flex-col flex-1">
+                <div className="flex-1 overflow-hidden rounded-lg border border-[#DCD5C7] bg-[#E7E2D8]">
+                  <motion.img
+                    src={THARHA_PHOTO_URL}
+                    alt={copy.photoCaption}
+                    referrerPolicy="no-referrer"
+                    whileHover={{scale: 1.03}}
+                    transition={{duration: 0.5, ease: EASE_SETTLE}}
+                    className="w-full h-64 sm:h-80 lg:h-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2.5 text-xs text-[#57534E] italic">
+                  {copy.photoCaption}
+                </figcaption>
+              </figure>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -157,7 +196,7 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
       {/* 3. Budget Summary */}
       <section className="py-16 sm:py-20 bg-[#FBF9F5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto text-center">
+          <Reveal className="max-w-2xl mx-auto text-center">
             <h2
               style={{textWrap: 'balance'}}
               className="font-display text-3xl sm:text-4xl font-semibold text-[#1E3A2F]"
@@ -165,10 +204,13 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               {copy.budgetTitle}
             </h2>
             <p className="mt-3 text-[#4B5563] leading-relaxed">{copy.budgetSummary}</p>
-          </div>
+          </Reveal>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article className="bg-white border border-[#E7E2D8] rounded-lg p-7">
+            <HoverCard
+              delay={0.05}
+              className="bg-white border border-[#E7E2D8] rounded-lg p-7"
+            >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-2xl font-semibold text-[#1E3A2F]">
                   {copy.budCard1Title}
@@ -180,9 +222,12 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
                 {copy.budCard1Text}
               </p>
-            </article>
+            </HoverCard>
 
-            <article className="bg-white border border-[#E7E2D8] rounded-lg p-7">
+            <HoverCard
+              delay={0.12}
+              className="bg-white border border-[#E7E2D8] rounded-lg p-7"
+            >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-2xl font-semibold text-[#1E3A2F]">
                   {copy.budCard2Title}
@@ -194,26 +239,27 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
                 {copy.budCard2Text}
               </p>
-            </article>
+            </HoverCard>
           </div>
 
-          <div className="mt-8 text-center">
-            <button
+          <Reveal delay={0.15} className="mt-8 text-center">
+            <motion.button
               type="button"
+              whileTap={{scale: 0.97}}
               onClick={() => onNavigate('budget')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-[#2E7D32] text-[#1E3A2F] text-sm font-semibold hover:bg-[#2E7D32] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{copy.viewBudgetBtn}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
+            </motion.button>
+          </Reveal>
         </div>
       </section>
 
       {/* 4. Contact Us Summary */}
       <section className="py-16 sm:py-20 bg-[#F3EFE6] border-t border-[#E7E2D8]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto text-center">
+          <Reveal className="max-w-2xl mx-auto text-center">
             <h2
               style={{textWrap: 'balance'}}
               className="font-display text-3xl sm:text-4xl font-semibold text-[#1E3A2F]"
@@ -221,17 +267,17 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               {copy.contactTitle}
             </h2>
             <p className="mt-3 text-[#4B5563] leading-relaxed">{copy.contactSummary}</p>
-          </div>
+          </Reveal>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="bg-white border border-[#E7E2D8] rounded-lg p-6">
+            <HoverCard delay={0.04} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.addressLabel}
               </h3>
               <p className="mt-2.5 text-sm text-[#292524] leading-relaxed">{copy.shortAddress}</p>
-            </div>
+            </HoverCard>
 
-            <div className="bg-white border border-[#E7E2D8] rounded-lg p-6">
+            <HoverCard delay={0.08} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.phoneLabel}
               </h3>
@@ -244,9 +290,9 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
                 </a>{' '}
                 <span className="text-[#57534E]">{copy.secretaryRole}</span>
               </p>
-            </div>
+            </HoverCard>
 
-            <div className="bg-white border border-[#E7E2D8] rounded-lg p-6">
+            <HoverCard delay={0.12} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.emailLabel}
               </h3>
@@ -258,9 +304,9 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
                   puliyampokkar@gmail.com
                 </a>
               </p>
-            </div>
+            </HoverCard>
 
-            <div className="bg-white border border-[#E7E2D8] rounded-lg p-6">
+            <HoverCard delay={0.16} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.youtubeLabel}
               </h3>
@@ -274,26 +320,28 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
                   {copy.youtubeLinkText}
                 </a>
               </p>
-            </div>
+            </HoverCard>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <button
+          <Reveal delay={0.18} className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <motion.button
               type="button"
+              whileTap={{scale: 0.97}}
               onClick={() => onNavigate('contact')}
               className="px-6 py-2.5 rounded bg-[#2E7D32] text-white text-sm font-semibold hover:bg-[#256428] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copy.goContactBtn}
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileTap={{scale: 0.97}}
               onClick={() => onNavigate('receiver')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-[#2E7D32] text-[#1E3A2F] text-sm font-semibold hover:bg-[#2E7D32] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{copy.receiverShortcutBtn}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
+            </motion.button>
+          </Reveal>
         </div>
       </section>
     </div>

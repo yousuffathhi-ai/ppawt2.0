@@ -1,4 +1,6 @@
+import {motion} from 'motion/react';
 import type {SiteCopy} from '../data/translations';
+import {EASE_SETTLE, Reveal} from './MotionPrimitives';
 
 interface BudgetPageProps {
   copy: SiteCopy;
@@ -26,7 +28,7 @@ export function BudgetPage({copy}: BudgetPageProps) {
   return (
     <div>
       <section className="bg-[#25473A] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
-        <div className="max-w-3xl mx-auto">
+        <Reveal distance={12} className="max-w-3xl mx-auto">
           <h1
             style={{textWrap: 'balance'}}
             className="font-display text-3xl sm:text-5xl font-semibold"
@@ -36,11 +38,11 @@ export function BudgetPage({copy}: BudgetPageProps) {
           <p className="mt-3 text-sm sm:text-base text-[#E0EFE7] max-w-2xl mx-auto leading-relaxed">
             {copy.budgetPageDesc}
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="py-14 sm:py-20 bg-[#FBF9F5]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <Reveal delay={0.08} className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="overflow-x-auto bg-white border border-[#E7E2D8] rounded-lg">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -60,8 +62,15 @@ export function BudgetPage({copy}: BudgetPageProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E7E2D8]">
-                {rows.map((row) => (
-                  <tr key={row.category} className="hover:bg-[#FBF9F5] transition-colors">
+                {rows.map((row, idx) => (
+                  <motion.tr
+                    key={row.category}
+                    initial={{opacity: 0, y: 10}}
+                    whileInView={{opacity: 1, y: 0}}
+                    viewport={{once: true, amount: 0.1}}
+                    transition={{duration: 0.3, delay: idx * 0.06, ease: EASE_SETTLE}}
+                    className="hover:bg-[#FBF9F5] transition-colors"
+                  >
                     <td className="px-5 py-4 text-sm sm:text-base font-semibold text-[#1E3A2F] whitespace-nowrap">
                       {row.category}
                     </td>
@@ -71,7 +80,7 @@ export function BudgetPage({copy}: BudgetPageProps) {
                     <td className="px-5 py-4 text-sm sm:text-base font-medium text-[#1C1917] text-right tabular-nums whitespace-nowrap">
                       {row.amount}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
               <tfoot>
@@ -86,7 +95,7 @@ export function BudgetPage({copy}: BudgetPageProps) {
               </tfoot>
             </table>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
