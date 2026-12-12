@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPAWT/Programs & Updates</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="New folder/logo trans.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo" data-i18n="siteTitle">PPAWT</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="programs.html" class="active" data-i18n="navPrograms">Programs & Updates</a></li>
+                    <li><a href="history.html" data-i18n="navHistory">History & Heritage</a></li>
+                    <li><a href="budget.html" data-i18n="navBudget">Budget</a></li>
+                    <li><a href="contact.html" data-i18n="navContact">Contact Us</a></li>
+                </ul>
+                <select id="languageSelect" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 data-i18n="programsTitle">Programs & Updates</h1>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2 data-i18n="updatesHeading">Latest Updates</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge" data-i18n="badgeNew">New Notice</span>
+                    <h3 data-i18n="progCard2Title">Annual Kandoori Preparation</h3>
+                    <p data-i18n="progFullUpdate1">Committee meetings and volunteer registration for the upcoming annual Kandoori are now open.</p>
+                </div>
+                <div class="card">
+                    <span class="badge" data-i18n="badgeWeekly">Weekly</span>
+                    <h3 data-i18n="progCard1Title">Weekly Zikr & Dua</h3>
+                    <p data-i18n="progCard1Text">Every Thursday night after Isha prayers at the main hall.</p>
+                </div>
+                <div class="card">
+                    <span class="badge" data-i18n="badgeMonthly">Monthly</span>
+                    <h3 data-i18n="progCard3Title">Monthly Maulid Majlis</h3>
+                    <p data-i18n="progCard3Text">Held on the 11th night of every Islamic month with special prayers and food distribution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footerText">&copy; 2026 Puliyampokkar Appa Waliullah Tharha. All rights reserved.</p>
+        <p class="footer-credit">
+            <span data-i18n="builtWithText">Built with</span>
+            <a href="https://pgvcreationmet.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">PGV Creation Network</a>
+            &bull;
+            <a href="receiver.html" class="footer-link" data-i18n="navReceiverShort">Message Receiver</a>
+        </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

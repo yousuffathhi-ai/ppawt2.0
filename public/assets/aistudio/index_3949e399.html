@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPAWT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="New folder/logo trans.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo" data-i18n="siteTitle"><img src="New folder/logo trans.png" alt="logo" width="20px">PPAWT</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active" data-i18n="navHome">Home</a></li>
+                    <li><a href="programs.html" data-i18n="navPrograms">Programs & Updates</a></li>
+                    <li><a href="history.html" data-i18n="navHistory">History & Heritage</a></li>
+                    <li><a href="budget.html" data-i18n="navBudget">Budget</a></li>
+                    <li><a href="contact.html" data-i18n="navContact">Contact Us</a></li>
+                </ul>
+                <select id="languageSelect" class="lang-select" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="heroTitle">Welcome to Puliyampokkar Appa Waliullah Tharha</h1>
+            <p data-i18n="heroSubtitle">A center for spiritual heritage, prayer, community service, and transparency.</p>
+            <a href="history.html" class="btn" data-i18n="exploreBtn">Explore History</a>
+        </div>
+    </section>
+
+    <!-- 1. Programs & Updates Summary -->
+    <section class="section">
+        <div class="container">
+            <h2 data-i18n="programsTitle">Programs & Updates</h2>
+            <p class="summary-text" data-i18n="programsSummary">
+                Stay informed about upcoming Kandoori festivals, weekly Zikr majlis, special announcements, and community notices.
+            </p>
+            <div class="grid">
+                <div class="card">
+                    <h3 data-i18n="progCard1Title">Weekly Zikr & Dua</h3>
+                    <p data-i18n="progCard1Text">Every Thursday night after Isha prayers at the main hall.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="progCard2Title">Latest Announcement</h3>
+                    <p data-i18n="progCard2Text">Preparations for the upcoming annual Kandoori & Maulid majlis are underway.</p>
+                </div>
+            </div>
+            <a href="programs.html" class="btn-outline" data-i18n="viewProgramsBtn">View All Programs & Updates &rarr;</a>
+        </div>
+    </section>
+
+    <!-- 2. History & Heritage Summary -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 data-i18n="historyTitle">History & Heritage</h2>
+            <p class="summary-text" data-i18n="historySummary">
+                Puliyampokkar Appa Waliullah Tharha holds a rich spiritual legacy preserved across generations, welcoming devotees and visitors in peace.
+            </p>
+            <a href="history.html" class="btn-outline" data-i18n="readHistoryBtn">Read Full History &rarr;</a>
+        </div>
+    </section>
+
+    <!-- 3. Budget Summary -->
+    <section class="section">
+        <div class="container">
+            <h2 data-i18n="budgetTitle">Budget & Financial Overview</h2>
+            <p class="summary-text" data-i18n="budgetSummary">
+                We maintain complete financial transparency for all community donations, development projects, and annual event expenses.
+            </p>
+            <div class="grid">
+                <div class="card">
+                    <h3 data-i18n="budCard1Title">Annual Maintenance & Welfare</h3>
+                    <p data-i18n="budCard1Text">Allocated for premise upkeep, utilities, and charity support.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="budCard2Title">Kandoori & Event Fund</h3>
+                    <p data-i18n="budCard2Text">Dedicated to annual gatherings, food distribution, and visitor hospitality.</p>
+                </div>
+            </div>
+            <a href="budget.html" class="btn-outline" data-i18n="viewBudgetBtn">View Detailed Budget &rarr;</a>
+        </div>
+    </section>
+
+    <!-- 4. Contact Us Summary -->
+  <!-- 4. Contact Us Summary -->
+  <section class="section bg-light">
+    <div class="container">
+        <h2 data-i18n="contactTitle">Contact Us</h2>
+        <p class="summary-text" data-i18n="contactSummary">
+            Reach out to the Tharha administration for inquiries, contributions, or visiting details.
+        </p>
+        <div class="grid">
+            <div class="card">
+                <h3 data-i18n="addressLabel">Address</h3>
+                <p data-i18n="shortAddress">Nochchimunai, Kalladi Uppodai, Batticaloa, Sri Lanka.</p>
+            </div>
+            <div class="card">
+                <h3 data-i18n="phoneLabel">Telephone</h3>
+                <p><a href="tel:+9477637732" class="contact-link">+94 077637732</a> <span data-i18n="secretaryRole">(Secretary)</span></p>
+            </div>
+            <div class="card">
+                <h3 data-i18n="emailLabel">E-Mail</h3>
+                <p><a href="mailto:puliyampokkar@gmail.com" class="contact-link">puliyampokkar@gmail.com</a></p>
+            </div>
+            <div class="card">
+                <h3 data-i18n="youtubeLabel">YouTube Channel</h3>
+                <p><a href="https://www.youtube.com/channel/UCQEyGHH5bJt91TyvVdNbpJQ" target="_blank" rel="noopener noreferrer" class="contact-link" data-i18n="youtubeLinkText">Visit Our YouTube Channel</a></p>
+            </div>
+        </div>
+        <div class="home-action-buttons">
+            <a href="contact.html" class="btn" data-i18n="goContactBtn">Contact Administration</a>
+            <a href="receiver.html" class="btn-outline" data-i18n="receiverShortcutBtn">Admin Message Receiver &rarr;</a>
+        </div>
+    </div>
+</section>
+
+
+<footer>
+    <p data-i18n="footerText">&copy; 2026 Puliyampokkar Appa Waliullah Tharha. All rights reserved.</p>
+    <p class="footer-credit">
+        <span data-i18n="builtWithText">Built with</span>
+        <a href="https://pgvcreationmet.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">PGV Creation Network</a>
+        &bull;
+        <a href="receiver.html" class="footer-link" data-i18n="navReceiverShort">Message Receiver</a>
+    </p>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>

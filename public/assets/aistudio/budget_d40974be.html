@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPAWT/Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="New folder/logo trans.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo" data-i18n="siteTitle">PPAWT</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="programs.html" data-i18n="navPrograms">Programs & Updates</a></li>
+                    <li><a href="history.html" data-i18n="navHistory">History & Heritage</a></li>
+                    <li><a href="budget.html" class="active" data-i18n="navBudget">Budget</a></li>
+                    <li><a href="contact.html" data-i18n="navContact">Contact Us</a></li>
+                </ul>
+                <select id="languageSelect" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 data-i18n="budgetTitle">Budget & Financial Overview</h1>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <p class="summary-text" data-i18n="budgetPageDesc">
+                Annual financial allocation and expense breakdown for 2026. (Update these figures with actual amounts).
+            </p>
+
+            <div class="table-wrapper">
+                <table class="budget-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="thCategory">Category</th>
+                            <th data-i18n="thDesc">Description</th>
+                            <th data-i18n="thAmount">Estimated Budget (LKR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-i18n="budRow1Cat">Annual Kandoori</td>
+                            <td data-i18n="budRow1Desc">Food, tenting, lighting, and guest arrangements</td>
+                            <td>500,000</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="budRow2Cat">Building & Maintenance</td>
+                            <td data-i18n="budRow2Desc">Repairs, painting, cleaning, and utility bills</td>
+                            <td>250,000</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="budRow3Cat">Community Charity</td>
+                            <td data-i18n="budRow3Desc">Assistance for needy families and educational support</td>
+                            <td>150,000</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2" data-i18n="budTotal">Total Annual Budget</td>
+                            <td><strong>900,000 LKR</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p data-i18n="footerText">&copy; 2026 Puliyampokkar Appa Waliullah Tharha. All rights reserved.</p>
+        <p class="footer-credit">
+            <span data-i18n="builtWithText">Built with</span>
+            <a href="https://pgvcreationmet.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">PGV Creation Network</a>
+            &bull;
+            <a href="receiver.html" class="footer-link" data-i18n="navReceiverShort">Message Receiver</a>
+        </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

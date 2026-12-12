@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Receiver - Puliyampokkar Appa Waliullah Tharha</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-box {
+            max-width: 400px;
+            margin: 1rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .login-box h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: #1e3a2f;
+        }
+        .login-box p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1.2rem;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .login-box .btn {
+            width: 100%;
+        }
+        .error-msg {
+            color: #c62828;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            font-size: 0.92rem;
+        }
+        .receiver-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .receiver-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .btn-secondary {
+            background-color: #455a64;
+        }
+        .btn-secondary:hover {
+            background-color: #37474f;
+        }
+        .msg-count {
+            font-weight: 600;
+            color: #1e3a2f;
+        }
+        .msg-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: left;
+        }
+        .msg-card {
+            background: #fff;
+            border-left: 4px solid #2e7d32;
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+        .msg-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+        .msg-sender {
+            font-weight: 700;
+            color: #1e3a2f;
+            font-size: 1.05rem;
+        }
+        .msg-body {
+            color: #222;
+            white-space: pre-line;
+            margin-top: 0.5rem;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo" data-i18n="siteTitle">Puliyampokkar Appa Waliullah Tharha</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="programs.html" data-i18n="navPrograms">Programs & Updates</a></li>
+                    <li><a href="history.html" data-i18n="navHistory">History & Heritage</a></li>
+                    <li><a href="budget.html" data-i18n="navBudget">Budget</a></li>
+                    <li><a href="contact.html" data-i18n="navContact">Contact Us</a></li>
+                </ul>
+                <select id="languageSelect" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Message Receiver</h1>
+        <p class="page-subtitle">Protected access for Tharha administration to view saved messages.</p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <!-- Password Login Section -->
+            <div id="loginSection" class="login-box">
+                <h2>Admin Access</h2>
+                <p>Enter the password to view received messages.</p>
+                <form id="loginForm">
+                    <input type="password" id="adminPasswordInput" placeholder="Enter Password" required>
+                    <button type="submit" class="btn">Unlock Messages</button>
+                </form>
+                <p id="loginError" class="error-msg"></p>
+            </div>
+
+            <!-- Messages Section (Hidden until unlocked) -->
+            <div id="messagesSection" class="hidden">
+                <div class="receiver-bar">
+                    <span id="msgCount" class="msg-count">Loading messages...</span>
+                    <div class="receiver-actions">
+                        <button id="refreshBtn" class="btn">Refresh Messages</button>
+                        <button id="logoutBtn" class="btn btn-secondary">Lock / Logout</button>
+                    </div>
+                </div>
+                <div id="messagesContainer" class="msg-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footerText">&copy; 2026 Puliyampokkar Appa Waliullah Tharha. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const GOOGLE_SCRIPT_URL = "உங்கள்_WEB_APP_URL_ஐ_இங்கே_ஒட்டவும்";
+    
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const loginForm = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('adminPassword');
+        const loginError = document.getElementById('loginError');
+        const messagesList = document.getElementById('messagesList');
+        const msgCount = document.getElementById('msgCount');
+    
+        let currentPassword = sessionStorage.getItem('receiverPass') || '';
+    
+        async function loadMessages() {
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'getMessages', password: currentPassword })
+                });
+                const result = await res.json();
+    
+                if (!result.ok) {
+                    sessionStorage.removeItem('receiverPass');
+                    currentPassword = '';
+                    loginSection.style.display = 'block';
+                    dashboardSection.style.display = 'none';
+                    loginError.textContent = 'Incorrect password. Please try again.';
+                    return;
+                }
+    
+                loginError.textContent = '';
+                loginSection.style.display = 'none';
+                dashboardSection.style.display = 'block';
+                renderMessages(result.messages || []);
+            } catch (err) {
+                loginError.textContent = 'Connection error. Please check your internet or Script URL.';
+            }
+        }
+    
+        function renderMessages(messages) {
+            if (msgCount) msgCount.textContent = messages.length;
+            if (!messages.length) {
+                messagesList.innerHTML = '<p style="text-align:center; color:#666;">No messages received yet.</p>';
+                return;
+            }
+    
+            messagesList.innerHTML = messages.map(m => `
+                <div class="card" style="margin-bottom: 1rem; text-align: left;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                        <strong>${escapeHtml(m.name)}</strong>
+                        <small style="color:#666;">${escapeHtml(m.receivedAt)}</small>
+                    </div>
+                    <p style="margin:0.3rem 0;"><a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a></p>
+                    <p style="margin-top:0.6rem; white-space:pre-wrap;">${escapeHtml(m.message)}</p>
+                    <button onclick="deleteMessage('${m.id}')" class="btn-outline" style="margin-top:0.6rem; padding:0.35rem 0.8rem; font-size:0.85rem;">Delete</button>
+                </div>
+            `).join('');
+        }
+    
+        async function deleteMessage(id) {
+            if (!confirm('Delete this message?')) return;
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({ action: 'deleteMessage', password: currentPassword, id })
+            });
+            loadMessages();
+        }
+    
+        function logoutReceiver() {
+            sessionStorage.removeItem('receiverPass');
+            currentPassword = '';
+            dashboardSection.style.display = 'none';
+            loginSection.style.display = 'block';
+            passwordInput.value = '';
+        }
+    
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                currentPassword = passwordInput.value.trim();
+                sessionStorage.setItem('receiverPass', currentPassword);
+                await loadMessages();
+            });
+        }
+    
+        if (currentPassword) {
+            loadMessages();
+        }
+    </script>
+</body>
+</html>

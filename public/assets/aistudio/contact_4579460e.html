@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPAWT/contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="New folder/logo trans.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo" data-i18n="siteTitle">PPAWT</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="programs.html" data-i18n="navPrograms">Programs & Updates</a></li>
+                    <li><a href="history.html" data-i18n="navHistory">History & Heritage</a></li>
+                    <li><a href="budget.html" data-i18n="navBudget">Budget</a></li>
+                    <li><a href="contact.html" class="active" data-i18n="navContact">Contact Us</a></li>
+                </ul>
+                <select id="languageSelect" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 data-i18n="contactTitle">Contact Us</h1>
+        <p class="page-subtitle" data-i18n="contactPageSubtitle">
+            Get in touch with the Tharha administration for inquiries, visits, and community support.
+        </p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="contact-layout">
+                <!-- Left Column: Direct Contact Details -->
+                <div class="contact-info-box text-left">
+                    <h2 data-i18n="contactDetailsHeading">Contact Details</h2>
+                    
+                    <div class="info-item">
+                        <h3 data-i18n="addressLabel">Address</h3>
+                        <p data-i18n="fullAddress">
+                            PULIYAM POKKAR APPA VALIYULLAH THARHA,<br>
+                            Nochchimunai,<br>
+                            Kalladi Uppodai,<br>
+                            Batticaloa,<br>
+                            Sri Lanka.
+                        </p>
+                    </div>
+
+                    <div class="info-item">
+                        <h3 data-i18n="phoneLabel">Telephone</h3>
+                        <p>
+                            <a href="tel:+9477637732" class="contact-link">+94 077637732</a>
+                            <span class="role-tag" data-i18n="secretaryRole">(Secretary)</span>
+                        </p>
+                    </div>
+
+                    <div class="info-item">
+                        <h3 data-i18n="emailLabel">E-Mail</h3>
+                        <p>
+                            <a href="mailto:puliyampokkar@gmail.com" class="contact-link">puliyampokkar@gmail.com</a>
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <h3 data-i18n="youtubeLabel">YouTube Channel</h3>
+                        <p>
+                            <a href="https://www.youtube.com/channel/UCQEyGHH5bJt91TyvVdNbpJQ" target="_blank" rel="noopener noreferrer" class="contact-link" data-i18n="youtubeLinkText">Visit Our YouTube Channel</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Message Form -->
+                <div class="contact-form-box">
+                    <h2 data-i18n="sendMessageHeading">Send a Message</h2>
+                    <form id="contactForm" class="contact-form">
+                        <input type="text" id="name" data-i18n-placeholder="placeholderName" placeholder="Your Name" required>
+                        <input type="email" id="email" data-i18n-placeholder="placeholderEmail" placeholder="Your Email" required>
+                        <textarea id="message" rows="5" data-i18n-placeholder="placeholderMessage" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn" data-i18n="sendBtn">Send Message</button>
+                    </form>
+                    <p id="formStatus" class="status-msg"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footerText">&copy; 2026 Puliyampokkar Appa Waliullah Tharha. All rights reserved.</p>
+        <p class="footer-credit">
+            <span data-i18n="builtWithText">Built with</span>
+            <a href="https://pgvcreationmet.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">PGV Creation Network</a>
+            &bull;
+            <a href="receiver.html" class="footer-link" data-i18n="navReceiverShort">Message Receiver</a>
+        </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Puliyampokkar Appa Waliullah Tharha (PPAWT)",
+  "description": "Official bilingual portal for Puliyampokkar Appa Waliullah Tharha in Nochchimunai, Batticaloa—featuring spiritual heritage, weekly programs, 2026 budget transparency, and community contact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

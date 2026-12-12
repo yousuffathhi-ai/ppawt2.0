@@ -1,0 +1,487 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+header {
+    background-color: #1e3a2f;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.2rem;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #a3d9a5;
+    border-bottom: 2px solid #a3d9a5;
+}
+
+.lang-select {
+    background-color: #2e7d32;
+    color: #fff;
+    border: 1px solid #a3d9a5;
+    padding: 0.35rem 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Hero & Page Headers */
+.hero {
+    background: linear-gradient(rgba(30, 58, 47, 0.85), rgba(30, 58, 47, 0.85)),
+                url('k2.png') center/cover no-repeat;
+    color: #fff;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.hero h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.1rem; margin-bottom: 1.5rem; max-width: 650px; margin-inline: auto; }
+
+.page-header {
+    background-color: #25473a;
+    color: #fff;
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: #2e7d32;
+    color: #fff;
+    padding: 0.7rem 1.4rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn:hover { background-color: #256428; }
+
+.btn-outline {
+    display: inline-block;
+    border: 2px solid #2e7d32;
+    color: #2e7d32;
+    padding: 0.55rem 1.3rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #2e7d32;
+    color: #fff;
+}
+
+/* Sections */
+.section { padding: 3.5rem 1.5rem; }
+.bg-light { background-color: #f4f7f5; }
+.container { max-width: 1100px; margin: auto; text-align: center; }
+.text-left { text-align: left; max-width: 800px; }
+.container h2 { font-size: 1.9rem; margin-bottom: 1rem; color: #1e3a2f; }
+.summary-text { max-width: 720px; margin: 0 auto 1rem auto; color: #555; }
+
+/* Grid & Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card {
+    background: #fff;
+    padding: 1.8rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.card h3 { margin: 0.5rem 0; color: #2e7d32; }
+
+.badge {
+    display: inline-block;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+}
+
+/* Budget Table */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.budget-table {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.budget-table th, .budget-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.budget-table th {
+    background-color: #1e3a2f;
+    color: #fff;
+}
+
+.total-row {
+    background-color: #e8f5e9;
+    color: #1e3a2f;
+}
+
+/* Contact Form */
+.contact-form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.status-msg { margin-top: 1rem; font-weight: bold; color: #2e7d32; }
+
+/* Footer */
+footer {
+    background-color: #1e3a2f;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+@media (max-width: 860px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #1e3a2f;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        padding: 1rem;
+        text-align: center;
+    }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+
+}
+/* ===== CSS ANIMATIONS ===== */
+
+/* 1. Keyframes: கீழிருந்து மேலே மெதுவாகத் தோன்றும் Animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Keyframes: புதிய அறிவிப்பு Badge மெதுவாகத் துடிக்கும் Animation */
+@keyframes softPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Hero Section-ல் உள்ள எழுத்துக்கள் முதலில் தோன்றும் விதம் */
+.hero-content h1 {
+    animation: fadeUp 0.9s ease-out forwards;
+}
+
+.hero-content p {
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.25s forwards;
+}
+
+.hero-content .btn {
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.5s forwards;
+}
+
+/* Scroll செய்யும்போது தோன்றும் Sections / Cards */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card Hover Animation (மேலே மிதப்பது + நிழல்) */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(30, 58, 47, 0.14);
+}
+
+/* Button & Link Smooth Hover */
+.btn,
+.btn-outline,
+.nav-links a {
+    transition: all 0.25s ease;
+}
+
+.btn:active,
+.btn-outline:active {
+    transform: scale(0.97);
+}
+
+/* New Notice Badge Animation */
+.badge {
+    animation: softPulse 2.2s infinite ease-in-out;
+}
+
+/* Reduced Motion: போன்/கணினியில் Animation குறைக்க விரும்புவோருக்கு */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content h1,
+    .hero-content p,
+    .hero-content .btn,
+    .reveal,
+    .card,
+    .badge {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ===== HISTORY PAGE STYLING ===== */
+.page-subtitle {
+    max-width: 680px;
+    margin: 0.6rem auto 0 auto;
+    color: #e0efe7;
+    font-size: 1rem;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+
+.timeline {
+    margin-top: 1.5rem;
+    border-left: 3px solid #2e7d32;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-item {
+    position: relative;
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -1.95rem;
+    top: 1.45rem;
+    width: 13px;
+    height: 13px;
+    background-color: #2e7d32;
+    border: 3px solid #e8f5e9;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: #1e3a2f;
+    margin-bottom: 0.4rem;
+}
+
+.heritage-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background-color: #ffffff;
+    border-left: 4px solid #2e7d32;
+    border-radius: 4px;
+    color: #444;
+    font-size: 0.95rem;
+}
+/* ===== CONTACT DETAILS & LAYOUT ===== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 1rem;
+}
+
+.contact-info-box,
+.contact-form-box {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-info-box h2,
+.contact-form-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    color: #1e3a2f;
+}
+
+.info-item {
+    margin-bottom: 1.3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eef2ef;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.info-item h3 {
+    font-size: 1rem;
+    color: #2e7d32;
+    margin-bottom: 0.35rem;
+}
+
+.contact-link {
+    color: #1e3a2f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    color: #2e7d32;
+    text-decoration: underline;
+}
+
+.role-tag {
+    color: #555;
+    font-size: 0.92rem;
+    margin-left: 0.25rem;
+}
+/* ===== HOME RECEIVER SHORTCUT & FOOTER CREDIT ===== */
+.home-action-buttons {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.home-action-buttons .btn-outline {
+    margin-top: 0;
+}
+
+.footer-credit {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    color: #d7e8dc;
+}
+
+.footer-link {
+    color: #a3d9a5;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
