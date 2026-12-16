@@ -57,9 +57,14 @@ export async function saveContactMessage(input: {
 export async function fetchSheetMessages(
   password: string,
 ): Promise<{ok: true; messages: StoredMessage[]} | {ok: false; error: string}> {
+  const cleanPassword = String(password || '').trim();
+  if (!cleanPassword) {
+    return {ok: false, error: 'Please enter the admin password.'};
+  }
+
   const res = await fetch(GOOGLE_SCRIPT_URL, {
     method: 'POST',
-    body: JSON.stringify({action: 'getMessages', password}),
+    body: JSON.stringify({action: 'getMessages', password: cleanPassword}),
   });
 
   if (!res.ok) {
@@ -72,8 +77,8 @@ export async function fetchSheetMessages(
     error?: string;
   };
 
-  if (!data.ok) {
-    return {ok: false, error: data.error || 'Incorrect password. Please try again.'};
+  if (!data || !data.ok) {
+    return {ok: false, error: (data && data.error) || 'Incorrect password. Please try again.'};
   }
 
   return {ok: true, messages: Array.isArray(data.messages) ? data.messages : []};
@@ -83,9 +88,15 @@ export async function deleteSheetMessage(
   password: string,
   id: string,
 ): Promise<{ok: true} | {ok: false; error: string}> {
+  const cleanPassword = String(password || '').trim();
+  const cleanId = String(id || '').trim();
+  if (!cleanPassword || !cleanId) {
+    return {ok: false, error: 'Missing required fields.'};
+  }
+
   const res = await fetch(GOOGLE_SCRIPT_URL, {
     method: 'POST',
-    body: JSON.stringify({action: 'deleteMessage', password, id}),
+    body: JSON.stringify({action: 'deleteMessage', password: cleanPassword, id: cleanId}),
   });
 
   if (!res.ok) {
@@ -93,8 +104,8 @@ export async function deleteSheetMessage(
   }
 
   const data = (await res.json()) as {ok?: boolean; error?: string};
-  if (data.ok === false) {
-    return {ok: false, error: data.error || 'Unable to delete message.'};
+  if (!data || data.ok === false) {
+    return {ok: false, error: (data && data.error) || 'Unable to delete message.'};
   }
 
   return {ok: true};
