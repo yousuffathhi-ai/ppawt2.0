@@ -9,6 +9,10 @@ export interface StoredMessage {
 const MESSAGES_KEY = 'ppawt_messages_v1';
 const ADMIN_HASH_KEY = 'ppawt_admin_hash_v1';
 
+// SHA-256 of "ppawt_receiver:ppawt@232@twapp"
+const DEFAULT_ADMIN_HASH =
+  'da5317289dd25c7fbb51744ead7eea2eb3490699c727f1bb83fcbde7fb74e59f';
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function getStoredMessages(): StoredMessage[] {
@@ -73,28 +77,8 @@ async function hashPassword(password: string): Promise<string> {
     .join('');
 }
 
-export function hasClaimedAdminPassword(): boolean {
-  return Boolean(window.localStorage.getItem(ADMIN_HASH_KEY));
-}
-
-export async function claimAdminPassword(
-  password: string,
-): Promise<{ok: true} | {ok: false; error: string}> {
-  const trimmed = password.trim();
-  if (trimmed.length < 6 || trimmed.length > 128) {
-    return {ok: false, error: 'Password must be between 6 and 128 characters.'};
-  }
-  if (hasClaimedAdminPassword()) {
-    return {ok: false, error: 'Admin password has already been set.'};
-  }
-  const hash = await hashPassword(trimmed);
-  window.localStorage.setItem(ADMIN_HASH_KEY, hash);
-  return {ok: true};
-}
-
 export async function verifyAdminPassword(password: string): Promise<boolean> {
-  const stored = window.localStorage.getItem(ADMIN_HASH_KEY);
-  if (!stored) return false;
+  const storedHash = window.localStorage.getItem(ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH;
   const hash = await hashPassword(password.trim());
-  return hash === stored;
+  return hash === storedHash;
 }

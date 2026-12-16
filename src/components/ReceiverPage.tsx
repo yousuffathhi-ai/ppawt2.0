@@ -3,10 +3,8 @@ import {AnimatePresence, motion} from 'motion/react';
 import {useCallback, useEffect, useState, type FormEvent} from 'react';
 import type {Language, SiteCopy} from '../data/translations';
 import {
-  claimAdminPassword,
   deleteStoredMessage,
   getStoredMessages,
-  hasClaimedAdminPassword,
   verifyAdminPassword,
   type StoredMessage,
 } from '../utils/messageStore';
@@ -25,7 +23,6 @@ export function ReceiverPage({
   isUnlocked,
   onSetUnlocked,
 }: ReceiverPageProps) {
-  const [hasClaimed, setHasClaimed] = useState<boolean>(() => hasClaimedAdminPassword());
   const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
@@ -49,21 +46,13 @@ export function ReceiverPage({
     setAuthBusy(true);
 
     try {
-      if (!hasClaimed) {
-        const result = await claimAdminPassword(passwordInput);
-        if (!result.ok) {
-          setAuthError(result.error);
-          return;
-        }
-        setHasClaimed(true);
-        setPasswordInput('');
-        onSetUnlocked(true);
-        return;
-      }
-
       const valid = await verifyAdminPassword(passwordInput);
       if (!valid) {
-        setAuthError('Incorrect password.');
+        setAuthError(
+          language === 'ta'
+            ? 'தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.'
+            : 'Incorrect password. Please try again.',
+        );
         return;
       }
 
@@ -100,8 +89,6 @@ export function ReceiverPage({
     }
   };
 
-  const isUnclaimed = !hasClaimed;
-
   return (
     <div>
       <section className="bg-[#25473A] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
@@ -127,26 +114,23 @@ export function ReceiverPage({
               </div>
 
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E3A2F]">
-                {isUnclaimed ? copy.adminClaimTitle : copy.adminAccessTitle}
+                {copy.adminAccessTitle}
               </h2>
               <p className="mt-2 text-sm text-[#57534E] leading-relaxed">
-                {isUnclaimed ? copy.adminClaimDesc : copy.adminLoginDesc}
+                {copy.adminLoginDesc}
               </p>
 
               <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
                 <label htmlFor="admin-password" className="sr-only">
-                  {isUnclaimed ? copy.adminNewPasswordPlaceholder : copy.adminPasswordPlaceholder}
+                  {copy.adminPasswordPlaceholder}
                 </label>
                 <input
                   id="admin-password"
                   type="password"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder={
-                    isUnclaimed ? copy.adminNewPasswordPlaceholder : copy.adminPasswordPlaceholder
-                  }
+                  placeholder={copy.adminPasswordPlaceholder}
                   required
-                  minLength={isUnclaimed ? 6 : 1}
                   maxLength={128}
                   disabled={authBusy}
                   className="w-full px-4 py-3 rounded border border-[#D6D3CD] bg-[#FBF9F5] text-[#1C1917] text-sm sm:text-base focus:outline-none focus:border-[#2E7D32] focus:ring-2 focus:ring-[#2E7D32]/20 transition-colors"
@@ -158,7 +142,7 @@ export function ReceiverPage({
                   disabled={authBusy}
                   className="w-full py-3 px-5 rounded bg-[#2E7D32] text-white text-sm font-semibold hover:bg-[#256428] disabled:opacity-60 transition-colors cursor-pointer"
                 >
-                  {isUnclaimed ? copy.claimBtn : copy.unlockBtn}
+                  {copy.unlockBtn}
                 </motion.button>
               </form>
 

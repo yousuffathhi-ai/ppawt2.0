@@ -102,13 +102,13 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               className="bg-white border border-[#E7E2D8] rounded-lg p-7"
             >
               <p className="text-xs font-medium tracking-wide text-[#2E7D32]">
-                {copy.progCard1Kicker}
+                {copy.progCard2Kicker}
               </p>
               <h3 className="mt-2 font-display text-2xl font-semibold text-[#1E3A2F]">
-                {copy.progCard1Title}
+                {copy.progCard2Title}
               </h3>
               <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
-                {copy.progCard1Text}
+                {copy.progCard2Text}
               </p>
             </HoverCard>
 
@@ -117,13 +117,13 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               className="bg-white border border-[#E7E2D8] rounded-lg p-7"
             >
               <p className="text-xs font-medium tracking-wide text-[#2E7D32]">
-                {copy.progCard2Kicker}
+                {copy.progCard1Kicker}
               </p>
               <h3 className="mt-2 font-display text-2xl font-semibold text-[#1E3A2F]">
-                {copy.progCard2Title}
+                {copy.progCard1Title}
               </h3>
               <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
-                {copy.progCard2Text}
+                {copy.progCard1Text}
               </p>
             </HoverCard>
           </div>
@@ -206,41 +206,20 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
             <p className="mt-3 text-[#4B5563] leading-relaxed">{copy.budgetSummary}</p>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <HoverCard
-              delay={0.05}
-              className="bg-white border border-[#E7E2D8] rounded-lg p-7"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-2xl font-semibold text-[#1E3A2F]">
-                  {copy.budCard1Title}
-                </h3>
-                <span className="text-sm font-semibold text-[#2E7D32] tabular-nums whitespace-nowrap shrink-0">
-                  400,000 LKR
-                </span>
-              </div>
-              <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
-                {copy.budCard1Text}
-              </p>
-            </HoverCard>
-
-            <HoverCard
-              delay={0.12}
-              className="bg-white border border-[#E7E2D8] rounded-lg p-7"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-2xl font-semibold text-[#1E3A2F]">
-                  {copy.budCard2Title}
-                </h3>
-                <span className="text-sm font-semibold text-[#2E7D32] tabular-nums whitespace-nowrap shrink-0">
-                  500,000 LKR
-                </span>
-              </div>
-              <p className="mt-2.5 text-sm sm:text-base text-[#44403C] leading-relaxed">
-                {copy.budCard2Text}
-              </p>
-            </HoverCard>
-          </div>
+          <HoverCard
+            delay={0.08}
+            className="mt-10 max-w-2xl mx-auto bg-white border border-[#E7E2D8] rounded-lg p-7 sm:p-8 text-center"
+          >
+            <p className="text-xs font-medium tracking-wide text-[#2E7D32]">
+              {copy.budgetStatusKicker}
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-semibold text-[#1E3A2F]">
+              {copy.budgetStatusTitle}
+            </h3>
+            <p className="mt-3 text-sm sm:text-base text-[#44403C] leading-relaxed">
+              {copy.budgetStatusMessage}
+            </p>
+          </HoverCard>
 
           <Reveal delay={0.15} className="mt-8 text-center">
             <motion.button

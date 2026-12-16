@@ -30,10 +30,6 @@ export interface SiteCopy {
   progCard2Kicker: string;
   progCard2Title: string;
   progCard2Text: string;
-  progFullUpdate1: string;
-  progCard3Kicker: string;
-  progCard3Title: string;
-  progCard3Text: string;
 
   historyTitle: string;
   historySummary: string;
@@ -66,25 +62,10 @@ export interface SiteCopy {
   budgetTitle: string;
   budgetSummary: string;
   budgetPageDesc: string;
+  budgetStatusKicker: string;
+  budgetStatusTitle: string;
+  budgetStatusMessage: string;
   viewBudgetBtn: string;
-  budCard1Title: string;
-  budCard1Text: string;
-  budCard2Title: string;
-  budCard2Text: string;
-  thCategory: string;
-  thDesc: string;
-  thAmount: string;
-  budRow1Cat: string;
-  budRow1Desc: string;
-  budRow1Amount: string;
-  budRow2Cat: string;
-  budRow2Desc: string;
-  budRow2Amount: string;
-  budRow3Cat: string;
-  budRow3Desc: string;
-  budRow3Amount: string;
-  budTotal: string;
-  budTotalAmount: string;
 
   contactTitle: string;
   contactSummary: string;
@@ -113,13 +94,9 @@ export interface SiteCopy {
   receiverTitle: string;
   receiverSubtitle: string;
   adminAccessTitle: string;
-  adminClaimTitle: string;
   adminLoginDesc: string;
-  adminClaimDesc: string;
   adminPasswordPlaceholder: string;
-  adminNewPasswordPlaceholder: string;
   unlockBtn: string;
-  claimBtn: string;
   refreshBtn: string;
   logoutBtn: string;
   loadingMessages: string;
@@ -157,22 +134,16 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
 
     programsTitle: 'Programs & Updates',
     programsSummary:
-      'Stay informed about upcoming Kandoori festivals, weekly Zikr majlis, special announcements, and community notices.',
+      'Stay informed about annual Kandoori updates, weekly Zikr majlis, special announcements, and community notices.',
     updatesHeading: 'Latest Updates',
     viewProgramsBtn: 'View All Programs & Updates',
     progCard1Kicker: 'Weekly · Every Thursday',
     progCard1Title: 'Weekly Zikr & Dua',
-    progCard1Text: 'Every Thursday night after Isha prayers at the main hall.',
-    progCard2Kicker: 'New Notice · Upcoming',
-    progCard2Title: 'Annual Kandoori Preparation',
+    progCard1Text: 'Every Thursday night after Asr prayers at the Majlees.',
+    progCard2Kicker: 'Notice · 29 November',
+    progCard2Title: 'Annual Kandoori Event Completed',
     progCard2Text:
-      'Preparations for the upcoming annual Kandoori & Maulid majlis are underway.',
-    progFullUpdate1:
-      'Committee meetings and volunteer registration for the upcoming annual Kandoori are now open.',
-    progCard3Kicker: 'Monthly · 11th Islamic Night',
-    progCard3Title: 'Monthly Maulid Majlis',
-    progCard3Text:
-      'Held on the 11th night of every Islamic month with special prayers and food distribution.',
+      'The Annual Kandoori event was finished on 29 November. Sincere thanks to all who supported financially and physically.',
 
     historyTitle: 'History & Heritage',
     historySummary:
@@ -217,27 +188,12 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
     budgetTitle: 'Budget & Financial Overview',
     budgetSummary:
       'We maintain complete financial transparency for all community donations, development projects, and annual event expenses.',
-    budgetPageDesc: 'Annual financial allocation and expense breakdown for 2026.',
-    viewBudgetBtn: 'View Detailed Budget',
-    budCard1Title: 'Annual Maintenance & Welfare',
-    budCard1Text: 'Allocated for premise upkeep, utilities, and charity support.',
-    budCard2Title: 'Kandoori & Event Fund',
-    budCard2Text:
-      'Dedicated to annual gatherings, food distribution, and visitor hospitality.',
-    thCategory: 'Category',
-    thDesc: 'Description',
-    thAmount: 'Estimated Budget (LKR)',
-    budRow1Cat: 'Annual Kandoori',
-    budRow1Desc: 'Food, tenting, lighting, and guest arrangements',
-    budRow1Amount: '500,000',
-    budRow2Cat: 'Building & Maintenance',
-    budRow2Desc: 'Repairs, painting, cleaning, and utility bills',
-    budRow2Amount: '250,000',
-    budRow3Cat: 'Community Charity',
-    budRow3Desc: 'Assistance for needy families and educational support',
-    budRow3Amount: '150,000',
-    budTotal: 'Total Annual Budget',
-    budTotalAmount: '900,000 LKR',
+    budgetPageDesc: 'Annual financial transparency and allocation status.',
+    budgetStatusKicker: 'Financial Update · Ongoing',
+    budgetStatusTitle: 'Annual Budget Allocation',
+    budgetStatusMessage:
+      'Budget allocation process is ongoing. We will upload the full annual budget allocation report list soon.',
+    viewBudgetBtn: 'View Budget Status',
 
     contactTitle: 'Contact Us',
     contactSummary:
@@ -274,14 +230,9 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
     receiverTitle: 'Message Receiver',
     receiverSubtitle: 'Protected access for Tharha administration to view saved messages.',
     adminAccessTitle: 'Admin Access',
-    adminClaimTitle: 'First-Run Admin Setup',
     adminLoginDesc: 'Enter the administration password to view received messages.',
-    adminClaimDesc:
-      'Create an administration password (minimum 6 characters) to protect the Message Receiver.',
     adminPasswordPlaceholder: 'Enter Password',
-    adminNewPasswordPlaceholder: 'Create Admin Password (min 6 chars)',
     unlockBtn: 'Unlock Messages',
-    claimBtn: 'Save Password & Open Inbox',
     refreshBtn: 'Refresh Messages',
     logoutBtn: 'Lock / Logout',
     loadingMessages: 'Loading messages...',
@@ -317,22 +268,17 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
 
     programsTitle: 'நிகழ்வுகள் & அறிவிப்புகள்',
     programsSummary:
-      'வருடாந்த கந்தூரி விழாக்கள், வாராந்த திக்ர் மஜ்லிஸ், விசேட அறிவிப்புகள் மற்றும் சமூகத் தகவல்களை உடனுக்குடன் அறிந்துகொள்ளுங்கள்.',
+      'வருடாந்த கந்தூரி அறிவிப்புகள், வாராந்த திக்ர் மஜ்லிஸ், விசேட தகவல்கள் மற்றும் சமூக அறிவிப்புகளை உடனுக்குடன் அறிந்துகொள்ளுங்கள்.',
     updatesHeading: 'சமீபத்திய அறிவிப்புகள்',
     viewProgramsBtn: 'அனைத்து நிகழ்வுகளையும் பார்க்க',
     progCard1Kicker: 'வாராந்தம் · ஒவ்வொரு வியாழனும்',
-    progCard1Title: 'வாராந்த திக்ர் & துஆ மஜ்லிஸ்',
-    progCard1Text: 'ஒவ்வொரு வியாழக்கிழமை இரவும் இஷா தொழுகையின் பின்னர் பிரதான மண்டபத்தில் நடைபெறும்.',
-    progCard2Kicker: 'புதிய அறிவிப்பு · விரைவில்',
-    progCard2Title: 'வருடாந்த கந்தூரி முன்னேற்பாடுகள்',
+    progCard1Title: 'வாராந்த திக்ர் & துஆ',
+    progCard1Text:
+      'ஒவ்வொரு வியாழக்கிழமை இரவும் அஸர் தொழுகையின் பின்னர் மஜ்லிஸில் நடைபெறும்.',
+    progCard2Kicker: 'அறிவிப்பு · நவம்பர் 29',
+    progCard2Title: 'வருடாந்த கந்தூரி நிகழ்வு நிறைவடைந்தது',
     progCard2Text:
-      'எதிர்வரும் வருடாந்த கந்தூரி மற்றும் மௌலித் மஜ்லிஸுக்கான ஏற்பாடுகள் நடைபெற்று வருகின்றன.',
-    progFullUpdate1:
-      'எதிர்வரும் வருடாந்த கந்தூரி நிகழ்விற்கான நிர்வாகக் குழுக் கூட்டங்கள் மற்றும் தொண்டர் பதிவுகள் தற்போது ஆரம்பிக்கப்பட்டுள்ளன.',
-    progCard3Kicker: 'மாதாந்தம் · பிறை 11 இரவு',
-    progCard3Title: 'மாதாந்த மௌலித் மஜ்லிஸ்',
-    progCard3Text:
-      'ஒவ்வொரு இஸ்லாமிய மாதமும் பிறை 11ஆம் இரவு விசேட பிரார்த்தனை மற்றும் அன்னதானத்துடன் நடைபெறும்.',
+      'வருடாந்த கந்தூரி நிகழ்வு நவம்பர் 29 ஆம் திகதி நிறைவடைந்தது. இதற்கு நிதி ரீதியாகவும் உடல் உழைப்பாலும் ஆதரவளித்த அனைவருக்கும் மனமார்ந்த நன்றிகள்.',
 
     historyTitle: 'வரலாறு & பாரம்பரியம்',
     historySummary:
@@ -377,27 +323,12 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
     budgetTitle: 'வரவு செலவு & நிதி விபரம்',
     budgetSummary:
       'சமூக நன்கொடைகள், அபிவிருத்தித் திட்டங்கள் மற்றும் வருடாந்த நிகழ்வுச் செலவுகள் அனைத்திலும் முழுமையான நிதி வெளிப்படைத்தன்மையைப் பேணுகிறோம்.',
-    budgetPageDesc: '2026 ஆம் ஆண்டிற்கான வருடாந்த நிதி ஒதுக்கீடு மற்றும் செலவு விபரம்.',
-    viewBudgetBtn: 'விரிவான வரவு செலவைப் பார்க்க',
-    budCard1Title: 'வருடாந்த பராமரிப்பு & நலன்புரி',
-    budCard1Text: 'வளாகப் பராமரிப்பு, மின்சாரம்/நீர் கட்டணங்கள் மற்றும் தர்ம உதவிகளுக்கான ஒதுக்கீடு.',
-    budCard2Title: 'கந்தூரி & நிகழ்வு நிதி',
-    budCard2Text:
-      'வருடாந்த ஒன்றுகூடல்கள், உணவு விநியோகம் மற்றும் விருந்தினர் உபசரிப்பிற்காக ஒதுக்கப்பட்டது.',
-    thCategory: 'பிரிவு',
-    thDesc: 'விளக்கம்',
-    thAmount: 'மதிப்பீட்டுத் தொகை (LKR)',
-    budRow1Cat: 'வருடாந்த கந்தூரி',
-    budRow1Desc: 'உணவு, பந்தல், மின் விளக்கு மற்றும் விருந்தினர் ஏற்பாடுகள்',
-    budRow1Amount: '500,000',
-    budRow2Cat: 'கட்டிடம் & பராமரிப்பு',
-    budRow2Desc: 'பழுதுபார்ப்பு, வர்ணம் பூசுதல், சுத்திகரிப்பு மற்றும் பயன்பாட்டுக் கட்டணங்கள்',
-    budRow2Amount: '250,000',
-    budRow3Cat: 'சமூக தர்மம்',
-    budRow3Desc: 'தேவையுடைய குடும்பங்களுக்கான உதவி மற்றும் கல்வி ஆதரவு',
-    budRow3Amount: '150,000',
-    budTotal: 'மொத்த வருடாந்த வரவு செலவு',
-    budTotalAmount: '900,000 LKR',
+    budgetPageDesc: 'வருடாந்த நிதி வெளிப்படைத்தன்மை மற்றும் ஒதுக்கீட்டு நிலை.',
+    budgetStatusKicker: 'நிதி அறிவிப்பு · செயற்பாட்டில் உள்ளது',
+    budgetStatusTitle: 'வருடாந்த வரவு செலவு ஒதுக்கீடு',
+    budgetStatusMessage:
+      'வரவு செலவு ஒதுக்கீட்டுச் செயற்பாடு தற்போது நடைபெற்று வருகிறது. முழுமையான வருடாந்த வரவு செலவு ஒதுக்கீட்டு அறிக்கை பட்டியல் விரைவில் பதிவேற்றப்படும்.',
+    viewBudgetBtn: 'வரவு செலவு நிலையைப் பார்க்க',
 
     contactTitle: 'தொடர்பு கொள்ள',
     contactSummary:
@@ -434,14 +365,9 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
     receiverTitle: 'செய்திப் பெட்டி',
     receiverSubtitle: 'சேமிக்கப்பட்ட செய்திகளைப் பார்வையிட தர்ஹா நிர்வாகத்திற்கான பாதுகாக்கப்பட்ட அணுகல்.',
     adminAccessTitle: 'நிர்வாக அணுகல்',
-    adminClaimTitle: 'முதல்முறை நிர்வாகக் கடவுச்சொல் அமைப்பு',
     adminLoginDesc: 'பெறப்பட்ட செய்திகளைப் பார்க்க நிர்வாகக் கடவுச்சொல்லை உள்ளிடவும்.',
-    adminClaimDesc:
-      'செய்திப் பெட்டியைப் பாதுகாக்க குறைந்தது 6 எழுத்துகள் கொண்ட நிர்வாகக் கடவுச்சொல்லை உருவாக்கவும்.',
     adminPasswordPlaceholder: 'கடவுச்சொல்லை உள்ளிடவும்',
-    adminNewPasswordPlaceholder: 'புதிய கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)',
     unlockBtn: 'செய்திகளைத் திறக்க',
-    claimBtn: 'கடவுச்சொல்லைச் சேமித்துத் திறக்க',
     refreshBtn: 'புதுப்பிக்க',
     logoutBtn: 'பூட்டு / வெளியேறு',
     loadingMessages: 'செய்திகள் ஏற்றப்படுகின்றன...',

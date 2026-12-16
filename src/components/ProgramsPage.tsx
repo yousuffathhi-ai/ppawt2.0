@@ -10,17 +10,12 @@ export function ProgramsPage({copy}: ProgramsPageProps) {
     {
       kicker: copy.progCard2Kicker,
       title: copy.progCard2Title,
-      description: copy.progFullUpdate1,
+      description: copy.progCard2Text,
     },
     {
       kicker: copy.progCard1Kicker,
       title: copy.progCard1Title,
       description: copy.progCard1Text,
-    },
-    {
-      kicker: copy.progCard3Kicker,
-      title: copy.progCard3Title,
-      description: copy.progCard3Text,
     },
   ];
 
@@ -41,14 +36,14 @@ export function ProgramsPage({copy}: ProgramsPageProps) {
       </section>
 
       <section className="py-14 sm:py-20 bg-[#FBF9F5]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E3A2F] text-center">
               {copy.updatesHeading}
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {programs.map((program, idx) => (
               <HoverCard
                 key={program.title}
