@@ -248,7 +248,7 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
             <p className="mt-3 text-[#4B5563] leading-relaxed">{copy.contactSummary}</p>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5">
             <HoverCard delay={0.04} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.addressLabel}
@@ -257,21 +257,6 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
             </HoverCard>
 
             <HoverCard delay={0.08} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
-              <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
-                {copy.phoneLabel}
-              </h3>
-              <p className="mt-2.5 text-sm text-[#292524]">
-                <a
-                  href="tel:+9477637732"
-                  className="font-semibold text-[#1E3A2F] hover:text-[#2E7D32] hover:underline tabular-nums"
-                >
-                  +94 077637732
-                </a>{' '}
-                <span className="text-[#57534E]">{copy.secretaryRole}</span>
-              </p>
-            </HoverCard>
-
-            <HoverCard delay={0.12} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.emailLabel}
               </h3>
@@ -285,7 +270,7 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               </p>
             </HoverCard>
 
-            <HoverCard delay={0.16} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
+            <HoverCard delay={0.12} className="bg-white border border-[#E7E2D8] rounded-lg p-6">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
                 {copy.youtubeLabel}
               </h3>
@@ -301,6 +286,28 @@ export function HomePage({copy, onNavigate}: HomePageProps) {
               </p>
             </HoverCard>
           </div>
+
+          <HoverCard delay={0.16} className="mt-5 bg-white border border-[#E7E2D8] rounded-lg p-6 sm:p-7">
+            <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
+              {copy.committeeContactsLabel}
+            </h3>
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {copy.committeeContacts.map((member) => (
+                <div key={member.tel} className="border-t border-[#F0ECE3] pt-3 sm:border-t-0 sm:pt-0">
+                  <p className="text-xs font-medium text-[#57534E]">{member.role}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#1E3A2F]">{member.name}</p>
+                  <p className="mt-1 text-sm">
+                    <a
+                      href={`tel:${member.tel}`}
+                      className="font-semibold text-[#2E7D32] hover:underline tabular-nums"
+                    >
+                      {member.phone}
+                    </a>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </HoverCard>
 
           <Reveal delay={0.18} className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <motion.button

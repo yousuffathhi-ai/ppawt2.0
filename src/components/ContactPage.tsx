@@ -82,17 +82,27 @@ export function ContactPage({copy}: ContactPageProps) {
 
                 <div className="py-5">
                   <h3 className="text-xs font-semibold tracking-wider uppercase text-[#2E7D32]">
-                    {copy.phoneLabel}
+                    {copy.committeeContactsLabel}
                   </h3>
-                  <p className="mt-2 text-sm sm:text-base">
-                    <a
-                      href="tel:+9477637732"
-                      className="font-semibold text-[#1E3A2F] hover:text-[#2E7D32] hover:underline tabular-nums"
-                    >
-                      +94 077637732
-                    </a>{' '}
-                    <span className="text-[#57534E] text-sm">{copy.secretaryRole}</span>
-                  </p>
+                  <ul className="mt-3 divide-y divide-[#F0ECE3]">
+                    {copy.committeeContacts.map((member) => (
+                      <li
+                        key={member.tel}
+                        className="py-2.5 first:pt-0 last:pb-0 flex flex-wrap items-baseline justify-between gap-2 text-sm sm:text-base"
+                      >
+                        <div>
+                          <span className="font-semibold text-[#1E3A2F]">{member.role}</span>
+                          <span className="text-[#57534E]"> — {member.name}</span>
+                        </div>
+                        <a
+                          href={`tel:${member.tel}`}
+                          className="font-semibold text-[#1E3A2F] hover:text-[#2E7D32] hover:underline tabular-nums whitespace-nowrap"
+                        >
+                          {member.phone}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="py-5">

@@ -2,6 +2,13 @@ export type Language = 'en' | 'ta';
 
 export type PageId = 'home' | 'programs' | 'history' | 'budget' | 'contact' | 'receiver';
 
+export interface CommitteeContact {
+  role: string;
+  name: string;
+  phone: string;
+  tel: string;
+}
+
 export interface SiteCopy {
   siteShort: string;
   siteFull: string;
@@ -74,8 +81,8 @@ export interface SiteCopy {
   addressLabel: string;
   shortAddress: string;
   fullAddressLines: string[];
-  phoneLabel: string;
-  secretaryRole: string;
+  committeeContactsLabel: string;
+  committeeContacts: CommitteeContact[];
   emailLabel: string;
   youtubeLabel: string;
   youtubeLinkText: string;
@@ -210,8 +217,14 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       'Batticaloa,',
       'Sri Lanka.',
     ],
-    phoneLabel: 'Telephone',
-    secretaryRole: '(Secretary)',
+    committeeContactsLabel: 'Committee Telephone',
+    committeeContacts: [
+      {role: 'President', name: 'MACM. Jahani', phone: '0771677427', tel: '+94771677427'},
+      {role: 'Vice President', name: 'ABM. Niyas', phone: '0779501597', tel: '+94779501597'},
+      {role: 'Secretary', name: 'KMM. Asharaf', phone: '0761631484', tel: '+94761631484'},
+      {role: 'Treasurer', name: 'STA. Latheef', phone: '0760026189', tel: '+94760026189'},
+      {role: 'Assistant Secretary', name: 'MSM. Lasthakeer', phone: '0778112172', tel: '+94778112172'},
+    ],
     emailLabel: 'E-Mail',
     youtubeLabel: 'YouTube Channel',
     youtubeLinkText: 'Visit Our YouTube Channel',
@@ -345,8 +358,14 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       'மட்டக்களப்பு,',
       'இலங்கை.',
     ],
-    phoneLabel: 'தொலைபேசி',
-    secretaryRole: '(செயலாளர்)',
+    committeeContactsLabel: 'நிர்வாகக் குழு தொலைபேசி இலக்கங்கள்',
+    committeeContacts: [
+      {role: 'தலைவர்', name: 'MACM. Jahani', phone: '0771677427', tel: '+94771677427'},
+      {role: 'உப தலைவர்', name: 'ABM. Niyas', phone: '0779501597', tel: '+94779501597'},
+      {role: 'செயலாளர்', name: 'KMM. Asharaf', phone: '0761631484', tel: '+94761631484'},
+      {role: 'பொருளாளர்', name: 'STA. Latheef', phone: '0760026189', tel: '+94760026189'},
+      {role: 'உப செயலாளர்', name: 'MSM. Lasthakeer', phone: '0778112172', tel: '+94778112172'},
+    ],
     emailLabel: 'மின்னஞ்சல்',
     youtubeLabel: 'யூடியூப் அலைவரிசை',
     youtubeLinkText: 'எமது யூடியூப் அலைவரிசையைப் பார்வையிட',
