@@ -1,3 +1,6 @@
+export const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbxdga7kc28lgUOXhycbb4d5lZfV57Un75d-GroeWNx01ertFs4jOarWfzVVHhnS4lBfvA/exec';
+
 export interface StoredMessage {
   id: string;
   name: string;
@@ -6,31 +9,13 @@ export interface StoredMessage {
   receivedAt: string;
 }
 
-const MESSAGES_KEY = 'ppawt_messages_v1';
-const ADMIN_HASH_KEY = 'ppawt_admin_hash_v1';
-
-// SHA-256 of "ppawt_receiver:ppawt@232@twapp"
-const DEFAULT_ADMIN_HASH =
-  'da5317289dd25c7fbb51744ead7eea2eb3490699c727f1bb83fcbde7fb74e59f';
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function getStoredMessages(): StoredMessage[] {
-  try {
-    const raw = window.localStorage.getItem(MESSAGES_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveContactMessage(input: {
+export async function saveContactMessage(input: {
   name: string;
   email: string;
   message: string;
-}): {ok: true; entry: StoredMessage} | {ok: false; error: string} {
+}): Promise<{ok: true} | {ok: false; error: string}> {
   const name = input.name.trim();
   const email = input.email.trim();
   const message = input.message.trim();
@@ -45,40 +30,72 @@ export function saveContactMessage(input: {
     return {ok: false, error: 'Message must be between 5 and 4000 characters.'};
   }
 
-  const entry: StoredMessage = {
-    id:
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-    name,
-    email,
-    message,
-    receivedAt: new Date().toISOString(),
+  const res = await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify({name, email, message}),
+  });
+
+  if (!res.ok) {
+    return {ok: false, error: 'Failed to submit message.'};
+  }
+
+  const text = await res.text();
+  if (text) {
+    try {
+      const parsed = JSON.parse(text) as {ok?: boolean; error?: string};
+      if (parsed.ok === false) {
+        return {ok: false, error: parsed.error || 'Failed to submit message.'};
+      }
+    } catch {
+      // Non-JSON 2xx response from Apps Script is treated as success
+    }
+  }
+
+  return {ok: true};
+}
+
+export async function fetchSheetMessages(
+  password: string,
+): Promise<{ok: true; messages: StoredMessage[]} | {ok: false; error: string}> {
+  const res = await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify({action: 'getMessages', password}),
+  });
+
+  if (!res.ok) {
+    return {ok: false, error: 'Connection error while loading messages.'};
+  }
+
+  const data = (await res.json()) as {
+    ok?: boolean;
+    messages?: StoredMessage[];
+    error?: string;
   };
 
-  const existing = getStoredMessages();
-  existing.unshift(entry);
-  window.localStorage.setItem(MESSAGES_KEY, JSON.stringify(existing));
+  if (!data.ok) {
+    return {ok: false, error: data.error || 'Incorrect password. Please try again.'};
+  }
 
-  return {ok: true, entry};
+  return {ok: true, messages: Array.isArray(data.messages) ? data.messages : []};
 }
 
-export function deleteStoredMessage(id: string): void {
-  const existing = getStoredMessages();
-  const filtered = existing.filter((m) => m.id !== id);
-  window.localStorage.setItem(MESSAGES_KEY, JSON.stringify(filtered));
-}
+export async function deleteSheetMessage(
+  password: string,
+  id: string,
+): Promise<{ok: true} | {ok: false; error: string}> {
+  const res = await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify({action: 'deleteMessage', password, id}),
+  });
 
-async function hashPassword(password: string): Promise<string> {
-  const data = new TextEncoder().encode(`ppawt_receiver:${password}`);
-  const digest = await window.crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
+  if (!res.ok) {
+    return {ok: false, error: 'Unable to delete message.'};
+  }
 
-export async function verifyAdminPassword(password: string): Promise<boolean> {
-  const storedHash = window.localStorage.getItem(ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH;
-  const hash = await hashPassword(password.trim());
-  return hash === storedHash;
+  const data = (await res.json()) as {ok?: boolean; error?: string};
+  if (data.ok === false) {
+    return {ok: false, error: data.error || 'Unable to delete message.'};
+  }
+
+  return {ok: true};
 }

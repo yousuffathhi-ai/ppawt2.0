@@ -28,7 +28,7 @@ function getInitialLanguage(): Language {
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(getPageFromHash);
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
-  const [isReceiverUnlocked, setIsReceiverUnlocked] = useState(false);
+  const [adminPassword, setAdminPassword] = useState<string | null>(null);
 
   const copy = TRANSLATIONS[language];
 
@@ -86,8 +86,8 @@ export default function App() {
                 <ReceiverPage
                   copy={copy}
                   language={language}
-                  isUnlocked={isReceiverUnlocked}
-                  onSetUnlocked={setIsReceiverUnlocked}
+                  adminPassword={adminPassword}
+                  onSetAdminPassword={setAdminPassword}
                 />
               )}
             </motion.div>

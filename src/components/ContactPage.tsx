@@ -15,13 +15,13 @@ export function ContactPage({copy}: ContactPageProps) {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{type: 'success' | 'error'; text: string} | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus(null);
     setSubmitting(true);
 
     try {
-      const result = saveContactMessage({name, email, message});
+      const result = await saveContactMessage({name, email, message});
       if (!result.ok) {
         setStatus({
           type: 'error',
